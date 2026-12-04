@@ -23,15 +23,7 @@
     <nav class="nav">
       <a href="#main" class="nav-link">Главная</a>
       <a href="#showcase" class="nav-link">Видео (Работы)</a>
-      
-      <div class="social-dropdown">
-        <button class="nav-link social-toggle" id="socialToggle">Соц сети ▾</button>
-        <div class="social-content" id="socialContent">
-          <p>Discord:</p>
-          <span class="discord-tag" id="discordTag">mashinadliaubiistv2</span>
-          <button class="copy-btn" id="copyBtn">Скопировать</button>
-        </div>
-      </div>
+      <a href="#contacts" class="nav-link">Соц сети</a>
     </nav>
   </header>
 
@@ -120,7 +112,16 @@
     </div>
   </section>
 
-  <footer class="footer">© ANIT_TEAMING — Машина для убийств</footer>
+  <footer class="footer" id="contacts">
+    <div class="discord-box">
+      <div class="discord-info">
+        <span class="discord-label">Связаться со мной:</span>
+        <span class="discord-tag" id="discordTag">mashinadliaubiistv2</span>
+      </div>
+      <button class="copy-btn" id="copyBtn">Скопировать Discord</button>
+    </div>
+    <p class="copyright">© ANIT_TEAMING — Машина для убийств</p>
+  </footer>
 
   <div class="toast" id="toast">Discord скопирован!</div>
 
@@ -225,28 +226,14 @@
     resize();
     loop();
 
-    const socialToggle = document.getElementById('socialToggle');
-    const socialContent = document.getElementById('socialContent');
     const copyBtn = document.getElementById('copyBtn');
     const toast = document.getElementById('toast');
     const discordTag = 'mashinadliaubiistv2';
-
-    socialToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      socialContent.classList.toggle('show');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!socialContent.contains(e.target) && e.target !== socialToggle) {
-        socialContent.classList.remove('show');
-      }
-    });
 
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(discordTag).then(() => {
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2500);
-        socialContent.classList.remove('show');
       });
     });
   })();
