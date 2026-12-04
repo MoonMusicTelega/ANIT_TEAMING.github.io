@@ -14,14 +14,28 @@
   <div class="glow-orb orb-2" aria-hidden="true"></div>
 
   <header class="header">
-    <a href="#" class="logo">
+    <a href="#main" class="logo">
       <span class="logo-title">ANIT_TEAMING</span>
       <span class="logo-sub">(Машина для убийств)</span>
       <span class="logo-tag">Портфолио</span>
     </a>
+    
+    <nav class="nav">
+      <a href="#main" class="nav-link">Главная</a>
+      <a href="#showcase" class="nav-link">Видео (Работы)</a>
+      
+      <div class="social-dropdown">
+        <button class="nav-link social-toggle" id="socialToggle">Соц сети ▾</button>
+        <div class="social-content" id="socialContent">
+          <p>Discord:</p>
+          <span class="discord-tag" id="discordTag">mashinadliaubiistv2</span>
+          <button class="copy-btn" id="copyBtn">Скопировать</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="hero">
+  <main class="hero" id="main">
     <div class="card">
       <h1 class="hero-title">ANIT_TEAMING</h1>
       <p class="hero-sub">Машина для убийств · Портфолио</p>
@@ -107,6 +121,8 @@
   </section>
 
   <footer class="footer">© ANIT_TEAMING — Машина для убийств</footer>
+
+  <div class="toast" id="toast">Discord скопирован!</div>
 
   <script>
   (() => {
@@ -208,6 +224,31 @@
     window.addEventListener('resize', resize);
     resize();
     loop();
+
+    const socialToggle = document.getElementById('socialToggle');
+    const socialContent = document.getElementById('socialContent');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    const discordTag = 'mashinadliaubiistv2';
+
+    socialToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      socialContent.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!socialContent.contains(e.target) && e.target !== socialToggle) {
+        socialContent.classList.remove('show');
+      }
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(discordTag).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+        socialContent.classList.remove('show');
+      });
+    });
   })();
   </script>
 </body>
