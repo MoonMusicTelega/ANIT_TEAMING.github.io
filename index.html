@@ -23,7 +23,6 @@
 
   <main class="hero" id="main">
     <div class="glass-card main-card">
-      <div class="water-drops" id="card-drops"></div>
       
       <div class="card-content">
         <div class="avatar-circle">
@@ -155,7 +154,6 @@
     let width = window.innerWidth;
     let height = window.innerHeight;
     let drops = [];
-    const wind = 0.2;
 
     const resizeCanvas = () => {
       width = window.innerWidth;
@@ -172,13 +170,12 @@
       reset(initial) {
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : -100;
-        this.z = Math.random() * 0.8 + 0.2;
-        this.len = Math.random() * 40 + 20 * this.z;
-        this.speed = Math.random() * 20 + 15 * this.z;
-        this.opacity = Math.random() * 0.3 + 0.1;
+        this.len = Math.random() * 25 + 15;
+        this.speed = Math.random() * 15 + 10;
+        this.opacity = Math.random() * 0.15 + 0.05;
       }
       update() {
-        this.x += wind * this.speed;
+        this.x -= this.speed * 0.15;
         this.y += this.speed;
         if (this.y > height) {
           this.reset(false);
@@ -187,9 +184,9 @@
       draw() {
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
-        ctx.lineTo(this.x + wind * this.len, this.y + this.len);
+        ctx.lineTo(this.x - this.len * 0.15, this.y + this.len);
         ctx.strokeStyle = `rgba(200, 220, 255, ${this.opacity})`;
-        ctx.lineWidth = this.z * 1.2;
+        ctx.lineWidth = 1;
         ctx.lineCap = 'round';
         ctx.stroke();
       }
@@ -217,26 +214,6 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
     animate();
-
-    const dropsContainer = document.getElementById('card-drops');
-    const dropCount = 25;
-
-    for (let i = 0; i < dropCount; i++) {
-      const drop = document.createElement('div');
-      drop.className = 'water-drop';
-      
-      const left = Math.random() * 100;
-      const size = Math.random() * 6 + 4;
-      const duration = Math.random() * 4 + 3;
-      const delay = Math.random() * 5;
-
-      drop.style.setProperty('--left', `${left}%`);
-      drop.style.setProperty('--size', `${size}px`);
-      drop.style.setProperty('--duration', `${duration}s`);
-      drop.style.setProperty('--delay', `${delay}s`);
-
-      dropsContainer.appendChild(drop);
-    }
   })();
   </script>
 </body>
