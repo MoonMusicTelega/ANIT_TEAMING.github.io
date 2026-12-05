@@ -9,9 +9,9 @@
 </head>
 <body>
 
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="glow-orb orb-1" aria-hidden="true"></div>
-  <div class="glow-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-container"></div>
+  <div class="bg-overlay"></div>
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
 
   <header class="header">
     <a href="#main" class="logo">
@@ -127,105 +127,6 @@
 
   <script>
   (() => {
-    const canvas = document.getElementById('stars');
-    const ctx = canvas.getContext('2d');
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
-    const rand = (min, max) => Math.random() * (max - min) + min;
-
-    let W = 0;
-    let H = 0;
-    let stars = [];
-
-    const makeStarSprite = (rgb) => {
-      const size = 64;
-      const sprite = document.createElement('canvas');
-      sprite.width = sprite.height = size;
-
-      const g = sprite.getContext('2d');
-      const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      gradient.addColorStop(0.00, 'rgba(255,255,255,1)');
-      gradient.addColorStop(0.15, `rgba(${rgb},0.9)`);
-      gradient.addColorStop(0.45, `rgba(${rgb},0.20)`);
-      gradient.addColorStop(1.00, `rgba(${rgb},0)`);
-
-      g.fillStyle = gradient;
-      g.fillRect(0, 0, size, size);
-      return sprite;
-    };
-
-    const SPRITES = [
-      makeStarSprite('0,229,255'),
-      makeStarSprite('124,92,255'),
-      makeStarSprite('255,255,255')
-    ];
-
-    class Star {
-      constructor(initial = false) {
-        this.reset(initial);
-      }
-
-      reset(initial) {
-        this.x = rand(0, W);
-        this.y = initial ? rand(0, H) : rand(-H * 0.3, -20);
-        this.z = rand(0.25, 1);
-        this.size = rand(1.2, 3.4) * this.z * DPR;
-        this.speed = rand(0.35, 1.8) * this.z * DPR;
-        this.drift = rand(0.05, 0.3) * DPR;
-        this.alphaBase = rand(0.35, 1);
-        this.twinkle = rand(0, Math.PI * 2);
-        this.twinkleSpeed = rand(0.015, 0.045);
-        this.sprite = SPRITES[Math.floor(Math.random() * SPRITES.length)];
-      }
-
-      update() {
-        this.y += this.speed;
-        this.x -= this.drift;
-        this.twinkle += this.twinkleSpeed;
-
-        if (this.y > H + 40 || this.x < -40) this.reset(false);
-      }
-
-      draw() {
-        const twinkleFactor = 0.65 + 0.35 * Math.sin(this.twinkle);
-        const alpha = this.alphaBase * twinkleFactor;
-        const drawSize = this.size * 8;
-
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(this.sprite, this.x - drawSize / 2, this.y - drawSize / 2, drawSize, drawSize);
-      }
-    }
-
-    const build = () => {
-      const count = Math.min(240, Math.floor((W * H) / 9000));
-      stars = Array.from({ length: count }, () => new Star(true));
-    };
-
-    const resize = () => {
-      W = canvas.width = Math.floor(window.innerWidth * DPR);
-      H = canvas.height = Math.floor(window.innerHeight * DPR);
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
-      build();
-    };
-
-    const loop = () => {
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-
-      for (const star of stars) {
-        star.update();
-        star.draw();
-      }
-
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
-      requestAnimationFrame(loop);
-    };
-
-    window.addEventListener('resize', resize);
-    resize();
-    loop();
-
     const copyBtn = document.getElementById('copyBtn');
     const toast = document.getElementById('toast');
     const discordTag = 'mashinadliaubiistv2';
@@ -236,6 +137,105 @@
         setTimeout(() => toast.classList.remove('show'), 2500);
       });
     });
+
+    const canvas = document.getElementById('rain-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let drops = [];
+    let splashes = [];
+
+    const wind = 0.15;
+
+    const resize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initRain();
+    };
+
+    class Drop {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * -height;
+        this.z = Math.random() * 0.8 + 0.2;
+        this.len = Math.random() * 20 + 10 * this.z;
+        this.speed = Math.random() * 15 + 10 * this.z;
+        this.opacity = Math.random() * 0.4 + 0.1;
+      }
+      update() {
+        this.x += wind * this.speed;
+        this.y += this.speed;
+        if (this.y > height) {
+          if (Math.random() < 0.1) {
+            splashes.push(new Splash(this.x, height));
+          }
+          this.x = Math.random() * width;
+          this.y = -this.len;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + wind * this.len, this.y + this.len);
+        ctx.strokeStyle = `rgba(180, 200, 255, ${this.opacity})`;
+        ctx.lineWidth = this.z * 2;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+    }
+
+    class Splash {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y - Math.random() * 5;
+        this.radius = 1;
+        this.maxRadius = Math.random() * 8 + 4;
+        this.opacity = 0.6;
+      }
+      update() {
+        this.radius += 0.5;
+        this.opacity -= 0.02;
+      }
+      draw() {
+        if (this.opacity <= 0) return;
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.3, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(180, 200, 255, ${this.opacity})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    const initRain = () => {
+      drops = [];
+      const dropCount = Math.floor(width * height / 8000);
+      for (let i = 0; i < dropCount; i++) {
+        drops.push(new Drop());
+      }
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, width, height);
+      
+      for (let i = drops.length - 1; i >= 0; i--) {
+        drops[i].update();
+        drops[i].draw();
+      }
+
+      for (let i = splashes.length - 1; i >= 0; i--) {
+        splashes[i].update();
+        splashes[i].draw();
+        if (splashes[i].opacity <= 0) {
+          splashes.splice(i, 1);
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
   })();
   </script>
 </body>
