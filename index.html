@@ -23,18 +23,8 @@
 
   <main class="hero" id="main">
     <div class="glass-card main-card">
+      <div class="water-drops" id="card-drops"></div>
       
-      <div class="drops-container">
-        <div class="drop" style="--x: 10%; --size: 12px; --duration: 4s; --delay: 0s;"></div>
-        <div class="drop" style="--x: 25%; --size: 8px; --duration: 5s; --delay: 1.5s;"></div>
-        <div class="drop" style="--x: 45%; --size: 15px; --duration: 6s; --delay: 0.5s;"></div>
-        <div class="drop" style="--x: 60%; --size: 10px; --duration: 4.5s; --delay: 2s;"></div>
-        <div class="drop" style="--x: 75%; --size: 18px; --duration: 7s; --delay: 0.2s;"></div>
-        <div class="drop" style="--x: 85%; --size: 9px; --duration: 5.5s; --delay: 2.5s;"></div>
-        <div class="drop" style="--x: 35%; --size: 14px; --duration: 6.5s; --delay: 3s;"></div>
-        <div class="drop" style="--x: 90%; --size: 7px; --duration: 4s; --delay: 1s;"></div>
-      </div>
-
       <div class="card-content">
         <div class="avatar-circle">
           <span class="avatar-icon">&lt;/&gt;</span>
@@ -68,7 +58,6 @@
     <p class="showcase-sub">Примеры моих скриптов и систем в Roblox Studio</p>
 
     <div class="video-grid">
-
       <article class="glass-card video-card">
         <div class="card-content">
           <div class="video-frame">
@@ -128,7 +117,6 @@
           <p class="video-desc">Luau · Parkour</p>
         </div>
       </article>
-
     </div>
   </section>
 
@@ -167,8 +155,7 @@
     let width = window.innerWidth;
     let height = window.innerHeight;
     let drops = [];
-    let splashes = [];
-    const wind = 0.15;
+    const wind = 0.2;
 
     const resizeCanvas = () => {
       width = window.innerWidth;
@@ -186,17 +173,14 @@
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : -100;
         this.z = Math.random() * 0.8 + 0.2;
-        this.len = Math.random() * 30 + 15 * this.z;
-        this.speed = Math.random() * 15 + 10 * this.z;
-        this.opacity = Math.random() * 0.4 + 0.3;
+        this.len = Math.random() * 40 + 20 * this.z;
+        this.speed = Math.random() * 20 + 15 * this.z;
+        this.opacity = Math.random() * 0.3 + 0.1;
       }
       update() {
         this.x += wind * this.speed;
         this.y += this.speed;
         if (this.y > height) {
-          if (Math.random() < 0.15) {
-            splashes.push(new Splash(this.x, height));
-          }
           this.reset(false);
         }
       }
@@ -204,37 +188,16 @@
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
         ctx.lineTo(this.x + wind * this.len, this.y + this.len);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
-        ctx.lineWidth = this.z * 1.5;
+        ctx.strokeStyle = `rgba(200, 220, 255, ${this.opacity})`;
+        ctx.lineWidth = this.z * 1.2;
         ctx.lineCap = 'round';
-        ctx.stroke();
-      }
-    }
-
-    class Splash {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y - Math.random() * 10;
-        this.radius = 1;
-        this.opacity = 0.8;
-      }
-      update() {
-        this.radius += 0.5;
-        this.opacity -= 0.03;
-      }
-      draw() {
-        if (this.opacity <= 0) return;
-        ctx.beginPath();
-        ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.2, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
-        ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
 
     const initRain = () => {
       drops = [];
-      const dropCount = Math.floor((width * height) / 3000);
+      const dropCount = Math.floor((width * height) / 2000);
       for (let i = 0; i < dropCount; i++) {
         drops.push(new Drop());
       }
@@ -247,14 +210,6 @@
         drops[i].update();
         drops[i].draw();
       }
-
-      for (let i = splashes.length - 1; i >= 0; i--) {
-        splashes[i].update();
-        splashes[i].draw();
-        if (splashes[i].opacity <= 0) {
-          splashes.splice(i, 1);
-        }
-      }
       
       requestAnimationFrame(animate);
     };
@@ -262,6 +217,26 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
     animate();
+
+    const dropsContainer = document.getElementById('card-drops');
+    const dropCount = 25;
+
+    for (let i = 0; i < dropCount; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'water-drop';
+      
+      const left = Math.random() * 100;
+      const size = Math.random() * 6 + 4;
+      const duration = Math.random() * 4 + 3;
+      const delay = Math.random() * 5;
+
+      drop.style.setProperty('--left', `${left}%`);
+      drop.style.setProperty('--size', `${size}px`);
+      drop.style.setProperty('--duration', `${duration}s`);
+      drop.style.setProperty('--delay', `${delay}s`);
+
+      dropsContainer.appendChild(drop);
+    }
   })();
   </script>
 </body>
