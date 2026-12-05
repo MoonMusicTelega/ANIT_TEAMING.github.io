@@ -140,15 +140,17 @@
 
     const canvas = document.getElementById('rain-canvas');
     const ctx = canvas.getContext('2d');
-    let width = 0;
-    let height = 0;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
     let drops = [];
     let splashes = [];
     const wind = 0.2;
 
     const resizeCanvas = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
       initRain();
     };
 
@@ -158,11 +160,11 @@
       }
       reset(initial) {
         this.x = Math.random() * width;
-        this.y = initial ? Math.random() * -height : Math.random() * -100;
+        this.y = initial ? Math.random() * height : -100;
         this.z = Math.random() * 0.8 + 0.2;
         this.len = Math.random() * 25 + 15 * this.z;
-        this.speed = Math.random() * 12 + 8 * this.z;
-        this.opacity = Math.random() * 0.3 + 0.4;
+        this.speed = Math.random() * 15 + 10 * this.z;
+        this.opacity = Math.random() * 0.5 + 0.4;
       }
       update() {
         this.x += wind * this.speed;
@@ -178,8 +180,8 @@
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
         ctx.lineTo(this.x + wind * this.len, this.y + this.len);
-        ctx.strokeStyle = `rgba(200, 230, 255, ${this.opacity})`;
-        ctx.lineWidth = this.z * 1.5;
+        ctx.strokeStyle = `rgba(210, 230, 255, ${this.opacity})`;
+        ctx.lineWidth = this.z * 2;
         ctx.lineCap = 'round';
         ctx.stroke();
       }
@@ -194,14 +196,14 @@
         this.opacity = 0.8;
       }
       update() {
-        this.radius += 0.6;
-        this.opacity -= 0.03;
+        this.radius += 0.8;
+        this.opacity -= 0.04;
       }
       draw() {
         if (this.opacity <= 0) return;
         ctx.beginPath();
         ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.2, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(200, 230, 255, ${this.opacity})`;
+        ctx.strokeStyle = `rgba(210, 230, 255, ${this.opacity})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -209,7 +211,7 @@
 
     const initRain = () => {
       drops = [];
-      const dropCount = Math.floor((width * height) / 6000);
+      const dropCount = Math.floor((width * height) / 2500);
       for (let i = 0; i < dropCount; i++) {
         drops.push(new Drop());
       }
