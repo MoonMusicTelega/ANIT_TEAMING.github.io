@@ -13,7 +13,7 @@
   <div class="bg-overlay"></div>
   <canvas id="rain-canvas"></canvas>
 
-  <!-- Фоновая музыка -->
+  
   <audio id="bg-music" loop preload="auto" playsinline>
     <source src="https://github.com/MoonMusicTelega/ANIT_TEAMING.github.io/releases/download/Music/495ecd7e8dde158.mp3" type="audio/mpeg">
   </audio>
@@ -161,19 +161,19 @@
   <div class="toast" id="toast">Discord скопирован!</div>
 
   <script>
-  // === Фоновая музыка (автоплей + разблокировка по первому действию) ===
+ 
   (() => {
     const music = document.getElementById('bg-music');
     if (!music) return;
 
-    music.volume = 0.2; // не слишком громко
+    music.volume = 0.2; 
 
     const tryPlay = () => {
       const p = music.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
     };
 
-    tryPlay(); // пробуем сразу
+    tryPlay(); 
 
     const events = ['click', 'touchstart', 'keydown', 'pointerdown'];
     const unlock = () => {
@@ -185,7 +185,7 @@
     events.forEach(e => window.addEventListener(e, unlock, { passive: true }));
   })();
 
-  // === Копирование Discord ===
+ 
   (() => {
     const copyBtn = document.getElementById('copyBtn');
     const toast = document.getElementById('toast');
@@ -199,7 +199,7 @@
     });
   })();
 
-  // === Дождь ===
+ 
   (() => {
     const canvas = document.getElementById('rain-canvas');
     const ctx = canvas.getContext('2d');
