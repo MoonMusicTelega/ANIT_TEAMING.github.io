@@ -11,7 +11,7 @@
 
   <div class="bg-container"></div>
   <div class="bg-overlay"></div>
-  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+  <canvas id="rain-canvas"></canvas>
 
   <header class="header">
     <a href="#main" class="logo">
@@ -144,10 +144,9 @@
     let height = 0;
     let drops = [];
     let splashes = [];
+    const wind = 0.2;
 
-    const wind = 0.15;
-
-    const resize = () => {
+    const resizeCanvas = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       initRain();
@@ -155,30 +154,32 @@
 
     class Drop {
       constructor() {
+        this.reset(true);
+      }
+      reset(initial) {
         this.x = Math.random() * width;
-        this.y = Math.random() * -height;
+        this.y = initial ? Math.random() * -height : Math.random() * -100;
         this.z = Math.random() * 0.8 + 0.2;
-        this.len = Math.random() * 20 + 10 * this.z;
-        this.speed = Math.random() * 15 + 10 * this.z;
-        this.opacity = Math.random() * 0.4 + 0.1;
+        this.len = Math.random() * 25 + 15 * this.z;
+        this.speed = Math.random() * 12 + 8 * this.z;
+        this.opacity = Math.random() * 0.3 + 0.4;
       }
       update() {
         this.x += wind * this.speed;
         this.y += this.speed;
         if (this.y > height) {
-          if (Math.random() < 0.1) {
+          if (Math.random() < 0.2) {
             splashes.push(new Splash(this.x, height));
           }
-          this.x = Math.random() * width;
-          this.y = -this.len;
+          this.reset(false);
         }
       }
       draw() {
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
         ctx.lineTo(this.x + wind * this.len, this.y + this.len);
-        ctx.strokeStyle = `rgba(180, 200, 255, ${this.opacity})`;
-        ctx.lineWidth = this.z * 2;
+        ctx.strokeStyle = `rgba(200, 230, 255, ${this.opacity})`;
+        ctx.lineWidth = this.z * 1.5;
         ctx.lineCap = 'round';
         ctx.stroke();
       }
@@ -187,20 +188,20 @@
     class Splash {
       constructor(x, y) {
         this.x = x;
-        this.y = y - Math.random() * 5;
+        this.y = y - Math.random() * 10;
         this.radius = 1;
-        this.maxRadius = Math.random() * 8 + 4;
-        this.opacity = 0.6;
+        this.maxRadius = Math.random() * 15 + 5;
+        this.opacity = 0.8;
       }
       update() {
-        this.radius += 0.5;
-        this.opacity -= 0.02;
+        this.radius += 0.6;
+        this.opacity -= 0.03;
       }
       draw() {
         if (this.opacity <= 0) return;
         ctx.beginPath();
-        ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.3, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(180, 200, 255, ${this.opacity})`;
+        ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.2, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(200, 230, 255, ${this.opacity})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -208,7 +209,7 @@
 
     const initRain = () => {
       drops = [];
-      const dropCount = Math.floor(width * height / 8000);
+      const dropCount = Math.floor((width * height) / 6000);
       for (let i = 0; i < dropCount; i++) {
         drops.push(new Drop());
       }
@@ -217,7 +218,7 @@
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
       
-      for (let i = drops.length - 1; i >= 0; i--) {
+      for (let i = 0; i < drops.length; i++) {
         drops[i].update();
         drops[i].draw();
       }
@@ -233,8 +234,8 @@
       requestAnimationFrame(animate);
     };
 
-    window.addEventListener('resize', resize);
-    resize();
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
     animate();
   })();
   </script>
