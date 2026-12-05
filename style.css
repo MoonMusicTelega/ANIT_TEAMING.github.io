@@ -11,54 +11,50 @@
   --muted: #a1a8b5;
   --accent: #7c5cff;
   --accent2: #00e5ff;
-  --glass-bg: rgba(10, 15, 22, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(10, 15, 22, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-html,
-body {
-  height: 100%;
+  background-color: #050a0f;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--fg);
-  background-color: #050a0f;
   min-height: 100vh;
   overflow-x: hidden;
-  position: relative;
   -webkit-font-smoothing: antialiased;
 }
 
 .bg-container {
   position: fixed;
-  inset: 0;
-  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
   background-image: url('https://github.com/MoonMusicTelega/ANIT_TEAMING.github.io/releases/download/Photo/9b99b43431e84f3084b79940b12db5e6.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-color: #050a0f;
   filter: blur(2px) brightness(0.6) contrast(1.1) saturate(1.2);
   animation: slowZoom 40s infinite alternate ease-in-out;
 }
 
 .bg-overlay {
   position: fixed;
-  inset: 0;
-  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
   background: 
-    linear-gradient(to bottom, rgba(5, 10, 15, 0.2) 0%, rgba(5, 10, 15, 0.8) 60%, #050a0f 100%),
-    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+    linear-gradient(to bottom, rgba(5, 10, 15, 0.3) 0%, rgba(5, 10, 15, 0.85) 60%, #050a0f 100%),
+    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
   pointer-events: none;
-}
-
-@keyframes slowZoom {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
 }
 
 #rain-canvas {
@@ -67,8 +63,13 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
 }
 
 .header {
@@ -175,7 +176,7 @@ body {
 
 .hero {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   min-height: 80vh;
   display: flex;
   align-items: center;
@@ -290,7 +291,7 @@ body {
 
 .showcase {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px 24px 80px;
@@ -381,7 +382,7 @@ body {
 
 .footer {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
