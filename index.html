@@ -10,17 +10,10 @@
 <body>
 
   <div class="bg-image"></div>
-  <div class="bg-darken"></div>
-  <div class="fog"></div>
+  <div class="bg-overlay"></div>
   <canvas id="rain-canvas"></canvas>
 
   <header class="header">
-    <a href="#main" class="logo">
-      <span class="logo-title">ANIT_TEAMING</span>
-      <span class="logo-sub">(Машина для убийств)</span>
-      <span class="logo-tag">Портфолио</span>
-    </a>
-    
     <nav class="nav">
       <a href="#main" class="nav-link">Главная</a>
       <a href="#showcase" class="nav-link">Видео (Работы)</a>
@@ -30,12 +23,18 @@
 
   <main class="hero" id="main">
     <div class="glass-card main-card">
-      <div class="rain-overlay"></div>
-      <div class="glass-reflection"></div>
+      <div class="water-drops"></div>
       
       <div class="card-content">
+        <div class="avatar-circle">
+          <span class="avatar-icon">&lt;/&gt;</span>
+          <div class="status-dot"></div>
+        </div>
+        
         <h1 class="hero-title">ANIT_TEAMING</h1>
         <p class="hero-sub">Машина для убийств · Портфолио</p>
+        
+        <div class="divider"></div>
 
         <p class="hero-desc">
           Профессиональный кодер в сфере создания игр в Roblox Studio. Умею выполнять
@@ -61,8 +60,7 @@
     <div class="video-grid">
 
       <article class="glass-card video-card">
-        <div class="rain-overlay"></div>
-        <div class="glass-reflection"></div>
+        <div class="water-drops"></div>
         <div class="card-content">
           <div class="video-frame">
             <video controls playsinline preload="metadata">
@@ -75,8 +73,7 @@
       </article>
 
       <article class="glass-card video-card">
-        <div class="rain-overlay"></div>
-        <div class="glass-reflection"></div>
+        <div class="water-drops"></div>
         <div class="card-content">
           <div class="video-frame">
             <video controls playsinline preload="metadata">
@@ -89,8 +86,7 @@
       </article>
 
       <article class="glass-card video-card">
-        <div class="rain-overlay"></div>
-        <div class="glass-reflection"></div>
+        <div class="water-drops"></div>
         <div class="card-content">
           <div class="video-frame">
             <video controls playsinline preload="metadata">
@@ -103,8 +99,7 @@
       </article>
 
       <article class="glass-card video-card">
-        <div class="rain-overlay"></div>
-        <div class="glass-reflection"></div>
+        <div class="water-drops"></div>
         <div class="card-content">
           <div class="video-frame">
             <video controls playsinline preload="metadata">
@@ -117,8 +112,7 @@
       </article>
 
       <article class="glass-card video-card">
-        <div class="rain-overlay"></div>
-        <div class="glass-reflection"></div>
+        <div class="water-drops"></div>
         <div class="card-content">
           <div class="video-frame">
             <video controls playsinline preload="metadata">
@@ -134,17 +128,16 @@
   </section>
 
   <footer class="footer" id="contacts">
-    <div class="glass-card discord-box">
-      <div class="rain-overlay"></div>
-      <div class="glass-reflection"></div>
+    <div class="glass-card discord-card">
+      <div class="water-drops"></div>
       <div class="card-content discord-content">
         <span class="discord-label">Связаться со мной:</span>
-        <div class="discord-pill" id="copyBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <button class="discord-pill" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4C14.8 4.33 14.58 4.78 14.42 5.14C12.85 4.91 11.29 4.91 9.74 5.14C9.58 4.78 9.35 4.33 9.15 4C7.65 4.26 6.21 4.71 4.88 5.33C2.16 9.5 1.42 13.55 1.79 17.55C3.63 18.92 5.39 19.74 7.12 20.28C7.55 19.69 7.94 19.07 8.26 18.42C7.62 18.18 7.02 17.88 6.45 17.52C6.61 17.4 6.76 17.27 6.9 17.13C10.43 18.81 14.27 18.81 17.76 17.13C17.9 17.27 18.05 17.4 18.21 17.52C17.64 17.88 17.04 18.18 16.4 18.42C16.72 19.07 17.11 19.69 17.54 20.28C19.27 19.74 21.03 18.92 22.87 17.55C23.3 12.92 22.15 8.91 19.27 5.33ZM8.52 15.09C7.53 15.09 6.72 14.18 6.72 13.07C6.72 11.96 7.51 11.05 8.52 11.05C9.54 11.05 10.34 11.97 10.32 13.07C10.32 14.18 9.52 15.09 8.52 15.09ZM15.48 15.09C14.49 15.09 13.68 14.18 13.68 13.07C13.68 11.96 14.47 11.05 15.48 11.05C16.5 11.05 17.3 11.97 17.28 13.07C17.28 14.18 16.5 15.09 15.48 15.09Z"/>
           </svg>
-          <span class="discord-tag" id="discordTag">mashinadliaubiistv2</span>
-        </div>
+          <span id="discordTag">mashinadliaubiistv2</span>
+        </button>
       </div>
     </div>
     <p class="copyright">© ANIT_TEAMING — Машина для убийств</p>
@@ -171,7 +164,7 @@
     let height = window.innerHeight;
     let drops = [];
     let splashes = [];
-    const wind = 0.2;
+    const wind = 0.15;
 
     const resizeCanvas = () => {
       width = window.innerWidth;
@@ -189,15 +182,15 @@
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : -100;
         this.z = Math.random() * 0.8 + 0.2;
-        this.len = Math.random() * 25 + 15 * this.z;
+        this.len = Math.random() * 30 + 15 * this.z;
         this.speed = Math.random() * 15 + 10 * this.z;
-        this.opacity = Math.random() * 0.5 + 0.4;
+        this.opacity = Math.random() * 0.4 + 0.3;
       }
       update() {
         this.x += wind * this.speed;
         this.y += this.speed;
         if (this.y > height) {
-          if (Math.random() < 0.2) {
+          if (Math.random() < 0.15) {
             splashes.push(new Splash(this.x, height));
           }
           this.reset(false);
@@ -207,8 +200,8 @@
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
         ctx.lineTo(this.x + wind * this.len, this.y + this.len);
-        ctx.strokeStyle = `rgba(210, 230, 255, ${this.opacity})`;
-        ctx.lineWidth = this.z * 2;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.lineWidth = this.z * 1.5;
         ctx.lineCap = 'round';
         ctx.stroke();
       }
@@ -219,18 +212,17 @@
         this.x = x;
         this.y = y - Math.random() * 10;
         this.radius = 1;
-        this.maxRadius = Math.random() * 15 + 5;
         this.opacity = 0.8;
       }
       update() {
-        this.radius += 0.8;
-        this.opacity -= 0.04;
+        this.radius += 0.5;
+        this.opacity -= 0.03;
       }
       draw() {
         if (this.opacity <= 0) return;
         ctx.beginPath();
         ctx.ellipse(this.x, this.y, this.radius, this.radius * 0.2, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(210, 230, 255, ${this.opacity})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -238,7 +230,7 @@
 
     const initRain = () => {
       drops = [];
-      const dropCount = Math.floor((width * height) / 2500);
+      const dropCount = Math.floor((width * height) / 3000);
       for (let i = 0; i < dropCount; i++) {
         drops.push(new Drop());
       }
